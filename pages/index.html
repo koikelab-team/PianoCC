@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PianoCC connects synchronized seat pressure, video, pose, audio, and MIDI with expert piano coaching. Explore the dataset and PianoCC-LM.">
+  <meta name="theme-color" content="#477fae">
+  <title>PianoCC: A Multimodal Dataset for Piano Coaching from Seat Pressure</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/brand.css">
+  <script src="assets/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#introduction">Skip to content</a>
+  <header class="hero container">
+    <h1><img class="project-name" src="assets/images/pianocc.png" width="1491" height="265" alt="PianoCC"><span class="paper-title">A Multimodal Dataset for Piano Coaching<br class="desktop-break"> from Seat Pressure</span></h1>
+    <p class="authors">
+      <span class="author"><a href="https://toshihirano.com/">Toshihiro Hirano</a><sup>1,2</sup>,</span>
+      <span class="author">Ryo Nakabayashi<sup>2</sup>,</span>
+      <span class="author"><a href="https://www.momoko-shioki.com/">Momoko Shioki</a><sup>2</sup>,</span><br class="desktop-break">
+      <span class="author">Sachiko Shiotani<sup>2</sup>,</span>
+      <span class="author"><a href="https://liaochenchieh.com/">Chen-Chieh Liao</a><sup>1</sup>,</span>
+      <span class="author"><a href="https://puckikk1202.github.io/">Yichen Peng</a><sup>1,2</sup>,</span>
+      <span class="author"><a href="https://shioshio.space/profile/">Shio Miyafuji</a><sup>1</sup>,</span><br class="desktop-break">
+      <span class="author"><a href="https://www.vogue.cs.titech.ac.jp/">Hideki Koike</a><sup>1</sup>,</span>
+      <span class="author"><a href="https://erwinwu.com/">Erwin Wu</a><sup>1</sup>, and</span>
+      <span class="author"><a href="https://www.neuropiano.net/">Shinichi Furuya</a><sup>2</sup></span>
+    </p>
+    <p class="affiliation"><span><sup>1</sup>Institute of Science Tokyo</span> <span><sup>2</sup>Sony Computer Science Laboratories</span></p>
+    <nav class="resources" aria-label="Project resources">
+      <a class="resource" href="https://openaccess.thecvf.com/content/WACV2027/papers/Hirano_PianoCC_A_Multimodal_Dataset_for_Piano_Coaching_from_Seat_Pressure_WACV_2027_paper.pdf">Paper</a>
+      <a class="resource" href="appendix.pdf">Appendix</a>
+      <a class="resource" href="https://github.com/koikelab-team/PianoCC">Code</a>
+    </nav>
+  </header>
+  <main>
+    <figure class="teaser container">
+      <a href="assets/images/teaser.png" aria-label="View the PianoCC overview at full resolution"><img src="assets/images/teaser.png" width="2200" height="680" alt="PianoCC combines video and body pose, audio waveforms, keystrokes, and seat-pressure maps with expert skill scores and coaching."></a>
+      <figcaption><strong>What can a piano bench tell us about technique?</strong> PianoCC records how pianists shift their weight as they play and connects these measurements with expert ratings and coaching.</figcaption>
+    </figure>
+    <section id="introduction" class="band">
+      <div class="prose" id="abstract">
+        <h2>Introduction</h2>
+        <p>Piano teachers often ask students to adjust how they sit or how they transfer weight to their arms. These movements affect the speed, accuracy, and expression of each keystroke. Video shows how a pianist moves, but it can be hard to tell how much weight the bench supports or how that weight shifts during a performance.</p>
+        <p>We developed PianoCC to study what seat pressure can reveal about piano technique. Across 7,009 sessions, 105 pianists performed 40 tasks while we recorded seat pressure, six synchronized camera views, 2D and 3D body pose, audio, and MIDI. For one shared task, playing sharp staccato chords with both hands, expert instructors rated seven aspects of technique and provided written or spoken feedback.</p>
+        <p>We trained PianoCC-LM to answer questions about the task, pressure and posture, skill, and possible improvements. Pose helped the model distinguish fine-grained keyboard actions, while seat pressure revealed how pianists supported and shifted their weight. The two inputs yielded similar skill assessment accuracy. Combining them produced the closest agreement with expert coaching (AutoBCE-F1 of 0.518).</p>
+      </div>
+    </section>
+    <section id="video" class="section container" aria-labelledby="video-heading">
+      <h2 id="video-heading">Video Figure</h2>
+      <p class="section-intro">An overview of the dataset, synchronized modalities, and piano coaching from seat pressure.</p>
+      <video id="project-video" controls playsinline preload="metadata" aria-label="PianoCC video figure" src="assets/videos/video.mp4"></video>
+      <p class="centered"><a href="assets/videos/video.mp4" download>Download video (MP4, 17.8 MB)</a></p>
+    </section>
+    <section id="dataset" class="band">
+      <div class="container">
+        <h2>The PianoCC Dataset</h2>
+        <p class="section-intro">From seated body support to expert instruction.</p>
+        <dl class="statistics">
+          <div><dt>Pianists</dt><dd>105</dd></div><div><dt>Task conditions</dt><dd>40</dd></div><div><dt>Recorded sessions</dt><dd>7,009</dd></div><div><dt>Coaching comments</dt><dd>445</dd></div>
+        </dl>
+        <div class="columns">
+          <div><h3>Synchronized performances</h3><p>A bench with 264 pressure sensors captures seated load distribution alongside six-view video, 2D/3D body pose, audio, and MIDI. The collection spans 10 task categories and 13 hours and 53 minutes of recordings per camera view.</p></div>
+          <div><h3>Expert coaching</h3><p>Three experienced piano teachers annotated 105 performances of a shared staccato-chord task. The collection includes 2,212 ratings across seven skill criteria and 445 free-form coaching comments.</p></div>
+        </div>
+      </div>
+    </section>
+    <section id="method" class="section container">
+      <h2>PianoCC-LM</h2>
+      <p class="section-intro">Seat-pressure sequences and natural-language questions, connected through a shared QA format.</p>
+      <figure>
+        <a href="assets/images/model-overview.png" aria-label="View the model overview at full resolution"><img src="assets/images/model-overview.png" width="2200" height="955" loading="lazy" alt="PianoCC-LM encodes sensor sequences and combines them with questions to generate coaching, classify tasks, assess skill, and describe data."></a>
+        <figcaption>A seat-pressure encoder and MLP projector connect pressure sequences to Qwen3.5-9B. Pressure–language alignment is followed by joint training on four QA tasks.</figcaption>
+      </figure>
+      <ol class="tasks">
+        <li><h3>Task classification</h3><p>Identify the performed condition.</p></li>
+        <li><h3>Data description</h3><p>Describe pressure and posture.</p></li>
+        <li><h3>Skill assessment</h3><p>Rate specific aspects of technique.</p></li>
+        <li><h3>Expert coaching</h3><p>Generate observations and improvements.</p></li>
+      </ol>
+    </section>
+    <section class="band" id="results">
+      <div class="prose">
+        <h2>Pressure and Pose Offer Complementary Cues</h2>
+        <p>Pose captures fine-grained keyboard actions, while seat pressure adds information about support and weight transfer. Combining the two modalities yields the highest coaching AutoBCE-F1 among the evaluated methods.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Model results">
+          <table><caption>PianoCC-LM results by input modality. Higher is better for all metrics.</caption><thead><tr><th scope="col">Input</th><th scope="col">Task accuracy</th><th scope="col">Skill accuracy</th><th scope="col">Coaching AutoBCE-F1</th></tr></thead><tbody><tr><th scope="row">Pose</th><td>0.632</td><td>0.375</td><td>0.466</td></tr><tr><th scope="row">Pressure</th><td>0.390</td><td><strong>0.388</strong></td><td>0.492</td></tr><tr><th scope="row">Pressure + Pose</th><td><strong>0.642</strong></td><td>0.382</td><td><strong>0.518</strong></td></tr></tbody></table>
+        </div>
+      </div>
+    </section>
+    <section id="citation" class="section prose">
+      <h2>Citation</h2>
+      <div id="citation-content"><div class="citation-toolbar"><h3>BibTeX</h3><button id="copy-citation" type="button">Copy</button></div><pre><code id="bibtex">@InProceedings{Hirano_2027_WACV,
+    author    = {Hirano, Toshihiro and Nakabayashi, Ryo and Shioki, Momoko and Shiotani, Sachiko and Liao, Chen-Chieh and Peng, Yichen and Miyafuji, Shio and Koike, Hideki and Wu, Erwin and Furuya, Shinichi},
+    title     = {PianoCC: A Multimodal Dataset for Piano Coaching from Seat Pressure},
+    booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+    month     = {January},
+    year      = {2027},
+    pages     = {9244-9254}
+}</code></pre><p id="copy-status" role="status" aria-live="polite"></p></div>
+    </section>
+  </main>
+  <footer><p>PianoCC · Institute of Science Tokyo · Sony Computer Science Laboratories</p></footer>
+</body>
+</html>
